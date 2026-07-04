@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 import Navbar from "@/components/Navbar";
 import MealTemplates from "@/components/MealTemplates";
+import FoodScanner from "@/components/FoodScanner";
 
 export default function LogPage() {
   const router = useRouter();
@@ -111,6 +112,13 @@ export default function LogPage() {
             {message}
           </p>
         )}
+
+        <FoodScanner
+          onIdentified={(name) => {
+            setName(name.charAt(0).toUpperCase() + name.slice(1));
+            setShowNewFood(true);
+          }}
+        />
 
         {showNewFood && (
           <form
